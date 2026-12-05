@@ -7,7 +7,7 @@ const stealth = require("puppeteer-extra-plugin-stealth")();
 chromium.use(stealth);
 
 // Replace with your target domains
-const DOMAINS = ["example.com", "competitor-example.com"];
+const DOMAINS = ["makemytrip.com", "agoda.com", "goibibo.com"];
 const REPO_ROOT = path.join(__dirname, "..");
 const OUTPUT_FILE = path.join(REPO_ROOT, "data.json");
 const SKIP_PUSH = process.argv.includes("--no-push");
