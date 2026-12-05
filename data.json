@@ -1,33 +1,26 @@
 {
-  "updatedAt": "2026-12-05T17:20:00.000Z",
+  "updatedAt": "2026-12-05T17:50:56.398Z",
   "competitors": [
     {
-      "domain": "competitor-example.com",
-      "transparencyUrl": "https://adstransparency.google.com/?region=anywhere&domain=competitor-example.com",
-      "totalActiveAds": "1.2K",
-      "earliestRunDate": "Jan 12, 2024",
-      "scrapedAt": "2026-12-05T17:20:00.000Z"
+      "domain": "makemytrip.com",
+      "transparencyUrl": "https://adstransparency.google.com/?region=anywhere&domain=makemytrip.com",
+      "totalActiveAds": "~200k",
+      "earliestRunDate": "N/A",
+      "scrapedAt": "2026-12-05T17:51:06.378Z"
     },
     {
-      "domain": "cloud-gpu-rival.io",
-      "transparencyUrl": "https://adstransparency.google.com/?region=anywhere&domain=cloud-gpu-rival.io",
-      "totalActiveAds": "840",
-      "earliestRunDate": "Mar 04, 2024",
-      "scrapedAt": "2026-12-05T17:20:00.000Z"
+      "domain": "agoda.com",
+      "transparencyUrl": "https://adstransparency.google.com/?region=anywhere&domain=agoda.com",
+      "totalActiveAds": "~600k",
+      "earliestRunDate": "N/A",
+      "scrapedAt": "2026-12-05T17:51:13.064Z"
     },
     {
-      "domain": "ai-workflow-pro.com",
-      "transparencyUrl": "https://adstransparency.google.com/?region=anywhere&domain=ai-workflow-pro.com",
-      "totalActiveAds": "460",
-      "earliestRunDate": "Aug 19, 2024",
-      "scrapedAt": "2026-12-05T17:20:00.000Z"
-    },
-    {
-      "domain": "fyrelinkz.com",
-      "transparencyUrl": "https://adstransparency.google.com/?region=anywhere&domain=fyrelinkz.com",
-      "totalActiveAds": "120",
-      "earliestRunDate": "Nov 02, 2025",
-      "scrapedAt": "2026-12-05T17:20:00.000Z"
+      "domain": "goibibo.com",
+      "transparencyUrl": "https://adstransparency.google.com/?region=anywhere&domain=goibibo.com",
+      "totalActiveAds": "~50k",
+      "earliestRunDate": "N/A",
+      "scrapedAt": "2026-12-05T17:51:20.004Z"
     }
   ]
 }
