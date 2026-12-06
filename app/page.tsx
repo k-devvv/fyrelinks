@@ -1,20 +1,24 @@
-import CompetitorIntelDashboard from "@/components/CompetitorIntelDashboard";
-import AdSlot from "@/components/AdSlot";
-import { pageMetadata } from "@/lib/metadata";
+import type { Metadata } from "next";
 
-export const metadata = pageMetadata(
-  "Competitor Ads & SEO Intelligence | FyreLinkz",
-  "Analyze competitor Google Ads Transparency volume, earliest campaign run dates, and SEO intelligence from a fast, zero-API local-to-cloud snapshot.",
-  "/"
-);
+export const metadata: Metadata = {
+  title: "FyreLinkz v2",
+  description: "Something new is building.",
+};
 
 export default function Home() {
   return (
-    <div className="wrap fx-home">
-      <CompetitorIntelDashboard />
-      <aside className="my-6" aria-label="Advertisement">
-        <AdSlot placement="sidebar" />
-      </aside>
-    </div>
+    <main className="flex min-h-screen flex-col items-center justify-center bg-[#080B11] px-6 text-center text-slate-100">
+      <div className="max-w-xl space-y-5">
+        <span className="inline-flex items-center rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-orange-400">
+          Coming Soon
+        </span>
+        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+          FyreLinkz v2
+        </h1>
+        <p className="text-base text-slate-400 sm:text-lg">
+          Something new is building.
+        </p>
+      </div>
+    </main>
   );
 }
