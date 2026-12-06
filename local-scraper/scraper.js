@@ -1,6 +1,5 @@
 const fs = require("fs");
 const path = require("path");
-const { execSync } = require("child_process");
 const { chromium } = require("playwright-extra");
 const stealth = require("puppeteer-extra-plugin-stealth")();
 
@@ -10,7 +9,6 @@ chromium.use(stealth);
 const DOMAINS = ["makemytrip.com", "agoda.com", "goibibo.com"];
 const REPO_ROOT = path.join(__dirname, "..");
 const OUTPUT_FILE = path.join(REPO_ROOT, "data.json");
-const SKIP_PUSH = process.argv.includes("--no-push");
 
 function parseAdStats(pageText) {
   // Match patterns like "120 ads", "~1.2K ads", "0 ads"
@@ -40,7 +38,7 @@ function parseAdStats(pageText) {
 
 async function scrapeDomain(page, domain) {
   const url = `https://adstransparency.google.com/?region=anywhere&domain=${encodeURIComponent(domain)}`;
-  await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
 
   // Wait for SPA content to finish rendering
   await page.waitForTimeout(6000);
@@ -57,35 +55,6 @@ async function scrapeDomain(page, domain) {
   };
 }
 
-function gitAutoPush() {
-  if (SKIP_PUSH) {
-    console.log("Skipping git auto-push (--no-push).");
-    return;
-  }
-
-  try {
-    execSync("git add data.json", { cwd: REPO_ROOT, stdio: "inherit" });
-
-    // Only commit if data.json actually changed
-    try {
-      execSync("git diff --cached --quiet", { cwd: REPO_ROOT });
-      console.log("No changes to data.json. Skipping commit.");
-      return;
-    } catch {
-      // Non-zero exit means there are staged changes to commit
-    }
-
-    execSync('git commit -m "Daily Scrape"', {
-      cwd: REPO_ROOT,
-      stdio: "inherit",
-    });
-    execSync("git push", { cwd: REPO_ROOT, stdio: "inherit" });
-    console.log("Git push completed.");
-  } catch (err) {
-    console.error("Git auto-push failed:", err.message);
-  }
-}
-
 async function main() {
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({
@@ -100,10 +69,22 @@ async function main() {
   };
 
   try {
-    for (const domain of DOMAINS) {
+    for (let i = 0; i < DOMAINS.length; i += 1) {
+      const domain = DOMAINS[i];
       console.log(`Scraping ${domain}...`);
-      const entry = await scrapeDomain(page, domain);
-      results.competitors.push(entry);
+
+      try {
+        const entry = await scrapeDomain(page, domain);
+        results.competitors.push(entry);
+      } catch (err) {
+        console.error(`Failed to scrape ${domain}, skipping:`, err.message);
+      }
+
+      if (i < DOMAINS.length - 1) {
+        const delayMs = Math.floor(Math.random() * 4001) + 4000;
+        console.log(`Waiting ${delayMs}ms before next domain...`);
+        await page.waitForTimeout(delayMs);
+      }
     }
 
     fs.writeFileSync(OUTPUT_FILE, JSON.stringify(results, null, 2), "utf8");
@@ -111,8 +92,6 @@ async function main() {
   } finally {
     await browser.close();
   }
-
-  gitAutoPush();
 }
 
 main().catch((err) => {
