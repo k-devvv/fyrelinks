@@ -118,17 +118,17 @@ export default function BuyMatcher({ slug }: { slug: string }) {
             )}
           </div>
 
-          <div className="mt-5 flex flex-col gap-2 border-t border-[var(--line)] pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-xs text-[var(--muted)]">
-              Live prices checked directly on Amazon India.
-            </span>
+          <div className="mt-5 flex flex-col gap-3 border-t border-[var(--line)] pt-4">
             <SmartLink
               href={`/go/${rec.goSlug}`}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-center text-sm font-semibold text-[var(--accent-ink)] transition hover:opacity-90 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-center text-sm font-semibold text-[var(--accent-ink)] transition hover:opacity-90"
             >
               <span>{rec.ctaLabel}</span>
               <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </SmartLink>
+            <span className="text-center text-xs text-[var(--muted)]">
+              Live prices checked directly on Amazon India
+            </span>
           </div>
         </div>
       </div>

@@ -87,17 +87,17 @@ export default function BuyHubDirectory() {
             >
               <Link
                 href={`/buy/${guide.slug}`}
-                className="block overflow-hidden border-b border-[var(--line)] bg-[#101218]"
+                className="block overflow-hidden border-b border-[var(--line)] bg-[var(--raised)]"
                 tabIndex={-1}
                 aria-hidden="true"
               >
                 <img
-                  src={`/art/buy/${guide.slug}.svg`}
+                  src={`/art/buy/${guide.slug}.webp`}
                   alt=""
-                  width={1200}
-                  height={750}
+                  width={800}
+                  height={450}
                   loading="lazy"
-                  className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="aspect-[16/9] h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </Link>
 

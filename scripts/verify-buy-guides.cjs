@@ -74,14 +74,9 @@ let totalCombinations = 0;
 for (const guide of BUY_GUIDES) {
   assert.equal(getBuyGuide(guide.slug)?.slug, guide.slug, `${guide.slug}: getBuyGuide lookup failed`);
   assert.ok(guide.title.trim() && guide.shortTitle.trim(), `${guide.slug}: titles required`);
-  const svgPath = path.resolve(`public/art/buy/${guide.slug}.svg`);
-  assert.ok(fs.existsSync(svgPath), `${guide.slug}: visual SVG asset missing`);
-  const svgSource = fs.readFileSync(svgPath, "utf8");
-  assert.equal(
-    /&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/.test(svgSource),
-    false,
-    `${guide.slug}: SVG contains unescaped ampersand`
-  );
+  const webpPath = path.resolve(`public/art/buy/${guide.slug}.webp`);
+  assert.ok(fs.existsSync(webpPath), `${guide.slug}: visual WebP asset missing`);
+  assert.ok(fs.statSync(webpPath).size <= 150 * 1024, `${guide.slug}: WebP exceeds 150 KB`);
   assert.ok(guide.fields.length >= 2, `${guide.slug}: at least 2 interactive fields`);
   assert.ok(guide.tiers.length >= 2, `${guide.slug}: at least 2 tiers`);
   assert.ok(guide.avoidMistakes.length >= 3, `${guide.slug}: at least 3 mistakes`);

@@ -62,16 +62,6 @@ export default async function BuyGuidePage({ params }: Props) {
         <p>{guide.summary}</p>
       </header>
 
-      <figure className="article-figure my-6">
-        <img
-          src={`/art/buy/${guide.slug}.svg`}
-          alt={`${guide.title} sizing schematic diagram`}
-          width={1200}
-          height={750}
-          className="h-auto w-full rounded-2xl border border-[var(--line)]"
-        />
-      </figure>
-
       <BuyMatcher key={guide.slug} slug={guide.slug} />
 
       {guide.slug === "laptop-finder" && (
