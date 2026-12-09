@@ -74,9 +74,13 @@ let totalCombinations = 0;
 for (const guide of BUY_GUIDES) {
   assert.equal(getBuyGuide(guide.slug)?.slug, guide.slug, `${guide.slug}: getBuyGuide lookup failed`);
   assert.ok(guide.title.trim() && guide.shortTitle.trim(), `${guide.slug}: titles required`);
-  assert.ok(
-    fs.existsSync(path.resolve(`public/art/buy/${guide.slug}.svg`)),
-    `${guide.slug}: visual SVG asset missing`
+  const svgPath = path.resolve(`public/art/buy/${guide.slug}.svg`);
+  assert.ok(fs.existsSync(svgPath), `${guide.slug}: visual SVG asset missing`);
+  const svgSource = fs.readFileSync(svgPath, "utf8");
+  assert.equal(
+    /&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/.test(svgSource),
+    false,
+    `${guide.slug}: SVG contains unescaped ampersand`
   );
   assert.ok(guide.fields.length >= 2, `${guide.slug}: at least 2 interactive fields`);
   assert.ok(guide.tiers.length >= 2, `${guide.slug}: at least 2 tiers`);

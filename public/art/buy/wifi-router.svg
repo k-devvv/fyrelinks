@@ -16,7 +16,7 @@
   <rect width="1200" height="750" fill="url(#grid)"/>
   <circle cx="1020" cy="140" r="240" fill="#3b82f6" opacity="0.10" filter="url(#glow)"/>
   <circle cx="180" cy="630" r="210" fill="#3b82f6" opacity="0.06" filter="url(#glow)"/>
-  <text x="56" y="64" font-family="monospace, ui-monospace, sans-serif" font-size="16" font-weight="700" fill="#3b82f6" letter-spacing="3">WFH & COMPUTING · HOME NETWORKING</text>
+  <text x="56" y="64" font-family="monospace, ui-monospace, sans-serif" font-size="16" font-weight="700" fill="#3b82f6" letter-spacing="3">WFH &amp; COMPUTING · HOME NETWORKING</text>
   <text x="56" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#f4f4f6">Wi-Fi 6 AX3000 vs Mesh Coverage (Concrete Walls)</text>
   <rect x="56" y="132" width="1088" height="560" rx="20" fill="url(#cardGrad)" stroke="#293040" stroke-width="2"/>
   
