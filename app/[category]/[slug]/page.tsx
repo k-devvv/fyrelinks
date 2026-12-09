@@ -6,6 +6,7 @@ import { SITE_URL, articlePath, articleShareImagePath, articleImageDimensions, s
 import { pageMetadata } from "@/lib/metadata";
 import JsonLd from "@/components/JsonLd";
 import StoryCard, { StoryImage } from "@/components/StoryCard";
+import AdSlot from "@/components/AdSlot";
 import ArticleNextSteps from "@/components/ArticleNextSteps";
 import AuthorBox from "@/components/AuthorBox";
 import { bylineName } from "@/lib/author";
@@ -111,7 +112,7 @@ export default async function ArticlePage({ params }: Props) {
             <a href="#sources">Sources & further reading</a>
           </nav>
           <Link href={"/" + p.category} className="contents-tool">Explore {category.name.toLowerCase()} ↗</Link>
-        </div></aside>
+        </div><AdSlot placement="sidebar" /></aside>
         <div className="article-body">
           {p.slug === "ai-video-generation-matrix-minimax-higgsfield-seedance" && <VideoCostCalculator />}
           {p.howToSteps?.length ? <div className="article-checklist" aria-label="First image workflow steps"><span className="checklist-badge">FIRST IMAGE / 5 STEPS</span><ol>{p.howToSteps.map((step, index) => <li key={step.name}><span className="check-box" aria-hidden="true">{index + 1}</span><span><strong>{step.name}.</strong> {renderInlineText(step.text)}</span></li>)}</ol></div> : null}
@@ -122,6 +123,7 @@ export default async function ArticlePage({ params }: Props) {
             {s.checklist && <div className="article-checklist"><span className="checklist-badge">REPRODUCIBLE CHECKLIST</span><ul>{s.checklist.map(item => <li key={item}><span className="check-box" aria-hidden="true">✓</span><span>{renderInlineText(item)}</span></li>)}</ul></div>}
             {s.sourceIds && <div className="inline-sources">Source: {s.sourceIds.map((id, j) => <span key={id}>{j > 0 && " · "}<a href={p.sources[id - 1].url} rel="noopener noreferrer" target="_blank">{p.sources[id - 1].publisher} [{id}] ↗</a></span>)}</div>}
             {i === 2 && nextRead && <aside className="article-next-read" aria-label="Related reading"><Link href={articlePath(nextRead)}><StoryImage post={nextRead} /><span><small className="eyebrow">READ NEXT</small><strong>{nextRead.title}</strong><span>{nextRead.metaDescription}</span></span></Link></aside>}
+            {i === 2 && <AdSlot placement="article" />}
           </section>)}
           <AuthorBox />
           <ArticleNextSteps slug={p.slug} />

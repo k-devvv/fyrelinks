@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="Laptop Spec & Budget Matcher (16GB+ RAM)">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b202b"/>
+      <stop offset="100%" stop-color="#10131a"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24" result="b"/>
+      <feComposite in="SourceGraphic" in2="b" operator="over"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="#101218"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <circle cx="1020" cy="140" r="240" fill="#ff7a45" opacity="0.10" filter="url(#glow)"/>
+  <circle cx="180" cy="630" r="210" fill="#ff7a45" opacity="0.06" filter="url(#glow)"/>
+  <text x="56" y="64" font-family="monospace, ui-monospace, sans-serif" font-size="16" font-weight="700" fill="#ff7a45" letter-spacing="3">WFH & COMPUTING · LAPTOPS INDIA</text>
+  <text x="56" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#f4f4f6">Laptop Spec & Budget Matcher (16GB+ RAM)</text>
+  <rect x="56" y="132" width="1088" height="560" rx="20" fill="url(#cardGrad)" stroke="#293040" stroke-width="2"/>
+  
+      <g transform="translate(110, 195)">
+        <rect width="470" height="390" rx="14" fill="#151821" stroke="#343c4d"/>
+        <rect x="65" y="60" width="340" height="215" rx="12" fill="#0d1017" stroke="#ff7a45" stroke-width="3"/>
+        <polygon points="35,285 435,285 455,315 15,315" fill="#272e3d"/>
+        <text x="115" y="155" font-family="system-ui, sans-serif" font-size="30" font-weight="800" fill="#ffffff">16GB+ RAM</text>
+        <text x="122" y="195" font-family="monospace" font-size="18" fill="#ff9e73">IPS · 512GB+ NVMe SSD</text>
+        <text x="85" y="362" font-family="monospace" font-size="16" fill="#cbd5e1">AVOID SOLDERED 8GB RAM MODELS</text>
+      </g>
+      <g transform="translate(620, 195)">
+        <rect width="465" height="115" rx="14" fill="#171d29" stroke="#2d3748"/>
+        <text x="28" y="45" font-family="monospace" font-size="16" fill="#94a3b8">UNDER ₹45,000 · STUDENT</text>
+        <text x="28" y="84" font-family="system-ui, sans-serif" font-size="26" font-weight="800" fill="#ffffff">16GB + 512GB Thin &amp; Light</text>
+      </g>
+      <g transform="translate(620, 332)">
+        <rect width="465" height="115" rx="14" fill="#171d29" stroke="#2d3748"/>
+        <text x="28" y="45" font-family="monospace" font-size="16" fill="#94a3b8">₹50K–₹80K · CODING &amp; WFH</text>
+        <text x="28" y="84" font-family="system-ui, sans-serif" font-size="26" font-weight="800" fill="#ffffff">Core i5 / Ryzen 5 + USB-C PD</text>
+      </g>
+      <g transform="translate(620, 469)">
+        <rect width="465" height="115" rx="14" fill="#261914" stroke="#ff7a45" stroke-width="2"/>
+        <text x="28" y="45" font-family="monospace" font-size="16" fill="#ff9e73">₹75K–₹85K+ · VIDEO &amp; LOCAL AI</text>
+        <text x="28" y="84" font-family="system-ui, sans-serif" font-size="26" font-weight="800" fill="#ffffff">RTX 4060 / 5060 (8GB+ VRAM)</text>
+      </g>
+    
+</svg>

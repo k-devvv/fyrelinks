@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="65W GaN PD Charger & Flight-Safe Power Banks">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b202b"/>
+      <stop offset="100%" stop-color="#10131a"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24" result="b"/>
+      <feComposite in="SourceGraphic" in2="b" operator="over"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="#101218"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <circle cx="1020" cy="140" r="240" fill="#a855f7" opacity="0.10" filter="url(#glow)"/>
+  <circle cx="180" cy="630" r="210" fill="#a855f7" opacity="0.06" filter="url(#glow)"/>
+  <text x="56" y="64" font-family="monospace, ui-monospace, sans-serif" font-size="16" font-weight="700" fill="#a855f7" letter-spacing="3">KITCHEN & DAILY GEAR · FAST CHARGING</text>
+  <text x="56" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#f4f4f6">65W GaN PD Charger & Flight-Safe Power Banks</text>
+  <rect x="56" y="132" width="1088" height="560" rx="20" fill="url(#cardGrad)" stroke="#293040" stroke-width="2"/>
+  
+      <g transform="translate(115, 195)">
+        <rect width="450" height="390" rx="14" fill="#161421" stroke="#38304d"/>
+        <rect x="85" y="95" width="120" height="190" rx="16" fill="#211a33" stroke="#a855f7" stroke-width="2.5"/>
+        <text x="112" y="198" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#ffffff">65W</text>
+        <text x="118" y="226" font-family="monospace" font-size="14" fill="#d8b4fe">GaN PD</text>
+        <rect x="245" y="75" width="135" height="230" rx="18" fill="#1d182b" stroke="#c084fc" stroke-width="2.5"/>
+        <text x="266" y="190" font-family="system-ui, sans-serif" font-size="26" font-weight="800" fill="#ffffff">20,000</text>
+        <text x="286" y="222" font-family="monospace" font-size="15" fill="#d8b4fe">mAh · 74Wh</text>
+        <text x="92" y="362" font-family="monospace" font-size="16" fill="#cbd5e1">BIS CERTIFIED · DGCA CABIN SAFE (&lt;100Wh)</text>
+      </g>
+      <g transform="translate(610, 195)">
+        <rect width="475" height="180" rx="14" fill="#21162e" stroke="#a855f7" stroke-width="2"/>
+        <text x="28" y="48" font-family="monospace" font-size="16" fill="#d8b4fe">LAPTOP + PHONE ONE-BRICK</text>
+        <text x="28" y="92" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#ffffff">65W Multi-Port GaN PD</text>
+        <text x="28" y="132" font-family="monospace" font-size="15" fill="#94a3b8">PD 3.0 + PPS + 100W E-marker cable</text>
+      </g>
+      <g transform="translate(610, 405)">
+        <rect width="475" height="180" rx="14" fill="#171d29" stroke="#364154"/>
+        <text x="28" y="48" font-family="monospace" font-size="16" fill="#94a3b8">TRAVEL &amp; COMMUTE BACKUP</text>
+        <text x="28" y="92" font-family="system-ui, sans-serif" font-size="26" font-weight="800" fill="#ffffff">20,000mAh PD Power Bank</text>
+        <text x="28" y="132" font-family="monospace" font-size="15" fill="#94a3b8">22.5W phone or 65W laptop PD output</text>
+      </g>
+    
+</svg>
