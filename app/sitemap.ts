@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { LISTED as POSTS, CATEGORIES as ALL_CATEGORIES } from "@/lib/posts";
+import { BUY_GUIDES } from "@/lib/buy-guides";
 
 // Finance is outside the site's focus and is noindexed, so it is left out of the sitemap.
 const CATEGORIES = ALL_CATEGORIES.filter(c => c.slug !== "finance");
@@ -14,7 +15,7 @@ function latestUpdate(posts: typeof POSTS) {
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticUrls = ["research", "about", "contact", "privacy", "terms", "affiliate-disclosure", "ai-workstation-build-spec", "rss", "ai-video-models", "hardware/ai-workstation-planner", "hardware/vram-calculator", "hardware/best-gpu-for-local-ai", "hardware/best-laptop-for-ai-india", "hardware/shop"];
+  const staticUrls = ["buy", ...BUY_GUIDES.map(g => `buy/${g.slug}`), "research", "about", "contact", "privacy", "terms", "affiliate-disclosure", "ai-workstation-build-spec", "rss", "ai-video-models", "hardware/ai-workstation-planner", "hardware/vram-calculator", "hardware/best-gpu-for-local-ai", "hardware/best-laptop-for-ai-india", "hardware/shop"];
   const homeLastModified = latestUpdate(POSTS);
   return [
     {

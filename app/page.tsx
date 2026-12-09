@@ -1,144 +1,114 @@
-import type { Metadata } from "next";
-import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import BuyHubDirectory from "@/components/BuyHubDirectory";
+import AdSlot from "@/components/AdSlot";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "FyreLinkz Data Foundry — Pre-Vetted B2B Lead Lists",
-  description:
-    "Pre-vetted, highly qualified B2B lead lists for performance marketers and agencies. Verified ad spend and broken tracking pixels.",
-};
+export const metadata = pageMetadata(
+  "India Buying Matchers, Hardware Tools & Practical Guides",
+  "Interactive spec and budget matchers for India—AC tonnage, home inverters, RO purifiers, geysers, 4K TVs, laptops, chairs, and local AI hardware.",
+  "/"
+);
 
-interface LeadProduct {
-  id: string;
-  title: string;
-  description: string;
-  price: string;
-  badge: string;
-  razorpayUrl: string;
-  highlights: string[];
-}
-
-const PRODUCTS: LeadProduct[] = [
+const HARDWARE_TOOLS = [
   {
-    id: "bengaluru-salons-clinics-nov-2026",
-    title: "Bengaluru Premium Salons & Clinics (Nov 2026)",
-    description:
-      "30 verified businesses spending on Google Ads with missing Meta Pixels.",
-    price: "₹1,500",
-    badge: "Active Drop · Instant CSV",
-    razorpayUrl: "https://rzp.io/l/placeholder",
-    highlights: [
-      "30 active Google Ads spenders audited manually",
-      "Confirmed missing or broken Meta Pixel",
-      "Decision-maker domain, city & ad transparency proof",
-    ],
+    title: "Best Laptop for Local AI (India)",
+    href: "/hardware/best-laptop-for-ai-india",
+    note: "Compare RTX 4050/4060/5070 Ti laptops by ₹ budget and VRAM.",
+  },
+  {
+    title: "LLM VRAM Calculator",
+    href: "/hardware/vram-calculator",
+    note: "Check whether Llama, Qwen, or Gemma fits your graphics card.",
+  },
+  {
+    title: "AI Workstation Planner",
+    href: "/hardware/ai-workstation-planner",
+    note: "Size desktop GPUs, RAM, and power across India & US budgets.",
+  },
+  {
+    title: "Best GPU for Local AI",
+    href: "/hardware/best-gpu-for-local-ai",
+    note: "8GB vs 12GB vs 16GB vs 24GB VRAM tier guide.",
   },
 ];
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black text-white">
-      {/* Top Bar */}
-      <header className="border-b border-zinc-900">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-blue-500" />
-            <span className="text-sm font-bold tracking-wider uppercase text-white">
-              FyreLinkz Data Foundry
-            </span>
-          </div>
-          <span className="rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs font-medium text-zinc-400">
-            Zero-Fluff B2B Lead Drops
-          </span>
-        </div>
-      </header>
-
-      {/* Hero Section */}
-      <section className="mx-auto max-w-6xl px-6 pb-16 pt-20 sm:pt-28">
-        <div className="max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-blue-400">
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            Verified Ad Spend &amp; Pixel Audits
-          </div>
-
-          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
-            Stop Prospecting. Start Closing.
+    <div className="wrap fx-home">
+      <header className="fx-hero-head">
+        <div>
+          <span className="eyebrow">INDIA BUYING HUB · AMAZON.IN</span>
+          <h1>
+            Match the exact spec <em>before you buy</em>
           </h1>
-
-          <p className="text-base leading-relaxed text-zinc-400 sm:text-xl">
-            Pre-vetted, highly qualified B2B lead lists for performance
-            marketers and agencies. We verify ad spend and broken tracking
-            pixels so you don&apos;t have to.
+          <p className="mt-2 max-w-2xl text-sm text-[var(--muted)] sm:text-base">
+            Skip generic &ldquo;Top 10&rdquo; spam. Pick a category, enter your
+            room size, load, or budget, and jump straight to verified specs on
+            Amazon India.
           </p>
         </div>
-      </section>
+        <Link href="/buy" className="fx-more shrink-0 whitespace-nowrap">
+          All 12 matchers <ArrowRight size={14} aria-hidden="true" />
+        </Link>
+      </header>
 
-      {/* Product Grid */}
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        <div className="mb-8 flex items-center justify-between border-b border-zinc-900 pb-4">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-zinc-300">
-            Available Lead Lists
-          </h2>
-          <span className="text-xs font-medium text-zinc-500">
-            {PRODUCTS.length} Active Drop
-          </span>
-        </div>
+      <BuyHubDirectory />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {PRODUCTS.map((product) => (
-            <article
-              key={product.id}
-              className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-6 transition hover:border-blue-500/50"
-            >
-              <div className="space-y-4">
-                <span className="inline-block rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-blue-400">
-                  {product.badge}
+      <div className="fx-band mt-8">
+        <section
+          className="fx-panel fx-latest"
+          aria-labelledby="hardware-tools-heading"
+        >
+          <h2 id="hardware-tools-heading">AI &amp; PC hardware tools</h2>
+          <ol>
+            {HARDWARE_TOOLS.map((tool) => (
+              <li key={tool.href}>
+                <Link href={tool.href}>{tool.title}</Link>
+                <span className="block text-xs text-[var(--muted)]">
+                  {tool.note}
                 </span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold">
+            <Link href="/hardware" className="fx-more">
+              Hardware guides <ArrowRight size={13} aria-hidden="true" />
+            </Link>
+            <Link href="/workflow" className="fx-more">
+              ComfyUI &amp; workflows <ArrowRight size={13} aria-hidden="true" />
+            </Link>
+            <Link href="/create" className="fx-more">
+              AI video &amp; images <ArrowRight size={13} aria-hidden="true" />
+            </Link>
+            <Link href="/news" className="fx-more">
+              News <ArrowRight size={13} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
 
-                <h3 className="text-xl font-bold leading-snug text-white">
-                  {product.title}
-                </h3>
-
-                <p className="text-sm leading-relaxed text-zinc-400">
-                  {product.description}
-                </p>
-
-                <ul className="space-y-2 border-t border-zinc-900 pt-4 text-xs text-zinc-300">
-                  {product.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <CheckCircle2
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-8 border-t border-zinc-900 pt-5">
-                <div className="mb-4 flex items-baseline justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                    One-time price
-                  </span>
-                  <span className="text-3xl font-extrabold tracking-tight text-white">
-                    {product.price}
-                  </span>
-                </div>
-
-                <a
-                  href={product.razorpayUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
-                >
-                  Buy Now (Razorpay)
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-    </main>
+        <aside className="fx-rail" aria-label="Sponsorship and disclosures">
+          <section
+            className="fx-panel fx-research"
+            aria-labelledby="transparency-heading"
+          >
+            <span className="eyebrow">HOW LINKS WORK</span>
+            <h2 id="transparency-heading">No fake prices or scraped ratings</h2>
+            <p>
+              We never guess or cache stale Amazon prices. Every recommendation
+              shows the exact spec to verify and links directly to live results
+              on Amazon.in.
+            </p>
+            <Link
+              href="/affiliate-disclosure"
+              className="fx-research-link inline-flex items-center gap-1.5"
+            >
+              Read affiliate disclosure <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </section>
+          <AdSlot placement="sidebar" />
+        </aside>
+      </div>
+    </div>
   );
 }
