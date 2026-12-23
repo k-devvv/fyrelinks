@@ -1,0 +1,12 @@
+// Every game on the site. To add one: put its files in games/<slug>/, run
+// `npm run build:games`, add cover.jpg, then add an entry here. The first entry
+// is the big one on the home page; the rest appear below it.
+export interface Game { slug: string; name: string; line: string; description: string; genre: string }
+export const GAMES: Game[] = [{
+  slug: "tuk-tuk-sky",
+  name: "Tuk Tuk Sky",
+  line: "Race a tuk-tuk above the rooftops and cut your rivals’ kites.",
+  description: "A free 3D tuk-tuk racing game. Drive above a festival city, jump the gaps, collect chai for boosts and cut your rivals’ kites. A new track every day.",
+  genre: "Racing"
+}];
+export const gamePath = (game: Game) => `/games/${game.slug}/`;

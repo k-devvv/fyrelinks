@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tuk Tuk Sky: free tuk-tuk racing game | FyreLinkz</title>
+<meta name="description" content="Race a tuk-tuk above the rooftops, jump the gaps and cut your rivals’ kites. Free 3D game for phone and computer. No download, no sign-up.">
+<link rel="canonical" href="https://www.fyrelinkz.com/games/tuk-tuk-sky/"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2a1140">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FyreLinkz"><meta property="og:title" content="Tuk Tuk Sky"><meta property="og:description" content="Race a tuk-tuk above the rooftops and cut your rivals’ kites. Free, no download.">
+<meta property="og:url" content="https://www.fyrelinkz.com/games/tuk-tuk-sky/"><meta property="og:image" content="https://www.fyrelinkz.com/games/tuk-tuk-sky/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="750"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<style>
+@font-face{font-family:"Lilita One";src:url(/fonts/lilita-one.woff2) format("woff2");font-display:swap}@font-face{font-family:Nunito;src:url(/fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+#site{position:fixed;top:18px;left:max(18px,5vw);display:flex;align-items:center;min-height:46px;padding:0 16px;border-radius:16px;background:var(--ink);color:#fff;font:19px "Lilita One",sans-serif;text-decoration:none;pointer-events:auto}#site:focus-visible{outline:3px solid var(--sun);outline-offset:3px}@media(max-aspect-ratio:1/1){#site{left:14px}}@media(max-height:480px){#site{left:auto;right:128px}}
+:root{color-scheme:light;--ink:#2a1140;--hot:#e8347a;--sun:#ffd23f;--teal:#0b7f86}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#ffb08a;color:var(--ink);font:600 16px/1.45 Nunito,"Segoe UI",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+h1,h2,.num,button{font-family:"Lilita One",Nunito,sans-serif;font-weight:400}
+#hud{position:fixed;inset:0;pointer-events:none;color:#fff;text-shadow:0 2px 0 rgba(42,17,64,.55)}
+#bar{position:absolute;top:0;left:0;right:0;height:8px;background:rgba(42,17,64,.35)}
+#bar i{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--sun);border:2px solid var(--ink)}#bar #gd{background:#fff;opacity:.8}
+#time{position:absolute;top:16px;left:0;right:0;text-align:center;font-size:clamp(34px,6vw,52px);line-height:1}
+#rank{position:absolute;left:18px;top:76px;font-size:48px;line-height:1;color:var(--sun)}#rank small{font-size:18px;margin-left:6px;color:#fff}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 65%,rgba(42,17,64,.2))}
+#gap{position:absolute;top:74px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(520px,92vw);text-align:center;font-weight:800;font-size:17px;padding:5px 16px;border-radius:14px;background:rgba(42,17,64,.62);text-shadow:none}
+#chai,#kite{position:absolute;bottom:18px;display:flex;align-items:center;gap:8px;height:58px;padding:0 18px 0 12px;border-radius:18px;background:rgba(42,17,64,.6);border:3px solid rgba(255,255,255,.35);text-shadow:none}
+#chai{right:calc(50% + 8px)}#kite{left:calc(50% + 8px);min-width:210px;overflow:hidden}#kite:before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.16);transform-origin:left;transform:scaleX(var(--p,1));z-index:-1}
+#chai em,#kite em{font:22px "Lilita One",sans-serif;white-space:nowrap}kbd{font:18px "Lilita One",sans-serif;background:#fff;color:var(--ink);border-radius:9px;padding:5px 11px;box-shadow:0 3px 0 #b9a6cc}
+#chai b{width:17px;height:24px;border:2px solid #fff;border-radius:3px 3px 8px 8px}#chai b.on{background:#ffab4a}#chai i{font-style:normal;font-weight:800}
+#chai.go{background:var(--hot);border-color:#fff;animation:pop .55s ease-in-out infinite alternate}#chai.fire{background:#ff7a1f;border-color:var(--sun)}#kite.go,#kite.duel{background:var(--teal);border-color:#fff}#kite.duel{animation:pop .2s ease-in-out infinite alternate}@keyframes pop{to{transform:scale(1.06)}}
+#aim{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2}#aim i,#aim b,#aim span{position:absolute;display:grid;place-items:center;border-radius:50%}#aim b{left:-44px;top:-44px;width:88px;height:88px;border:7px solid #fff;background:rgba(42,17,64,.35)}#aim i{left:-44px;top:-44px;width:88px;height:88px;border:7px solid var(--sun)}#aim span{left:-40px;top:-40px;width:80px;height:80px;color:#fff;font:34px "Lilita One",sans-serif}#aim .tap{font-size:26px}
+#aim.bad i{border-color:#ff2b4e}#aim.now b{background:#21c07a;border-color:#eafff4;box-shadow:0 0 0 12px rgba(33,192,122,.4)}
+#flash{position:fixed;inset:0;pointer-events:none;opacity:0;background:#fff}#flash.go{animation:fl .35s ease-out}#flash.best{background:#ffe27a;animation:fl .5s ease-out}@keyframes fl{from{opacity:.6}to{opacity:0}}
+#speed{position:absolute;right:16px;bottom:14px;font-size:30px}
+#big{position:absolute;top:30%;left:12px;right:12px;text-align:center;font-size:clamp(38px,8vw,80px);line-height:1.05}
+#quit{position:fixed;top:18px;left:14px;min-height:44px;padding:6px 14px;font-size:16px}
+#snd{position:fixed;top:18px;right:14px;display:flex;gap:8px;z-index:3}.ic{width:46px;min-height:46px;padding:9px;display:grid;place-items:center}.ic svg{width:26px;height:26px}.ic .x{display:none;fill:none;stroke:var(--hot);stroke-width:3.4;stroke-linecap:round}.off .x{display:block}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:24px max(24px,5vw);pointer-events:none}#menu button{pointer-events:auto}
+#logo{display:block;width:min(560px,46vw,78vh);height:auto;overflow:visible}#lk{transform-origin:566px 256px;animation:sway 3.6s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(8deg) translateY(-6px)}}
+#intro{margin:0 0 6px 8px;background:var(--ink);color:#fff;font:22px/1.25 "Lilita One",sans-serif;padding:8px 18px;border-radius:12px;transform:rotate(-2deg);max-width:min(430px,86vw)}
+#btns{display:grid;gap:14px;width:min(400px,100%)}#daily{font-size:28px;min-height:66px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two button{font-size:18px;padding:8px 10px}
+.panel.card{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(470px,calc(100% - 32px));background:#fff;z-index:4}dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:16px 0 20px}dt{font-weight:800;color:var(--teal)}dd{margin:0}
+@media(max-aspect-ratio:1/1){#menu{justify-content:space-between;align-items:center;padding:76px 20px 26px}#menu h1{margin-bottom:-6px}#logo{width:min(86vw,44vh)}#intro{margin:0 auto auto;font-size:19px}#btns{width:min(400px,100%)}}
+@media(max-height:480px){#btns{width:min(300px,42vw)!important}.two button{font-size:15px;padding:6px}#big{font-size:34px!important}#menu{gap:8px;padding-top:10px;padding-bottom:10px}#logo{width:min(36vw,48vh)}#intro{font-size:16px;padding:4px 12px}#daily{min-height:48px;font-size:22px}#btns{gap:9px}}
+@media(prefers-reduced-motion:reduce){#lk{animation:none}}
+button{border:0;border-radius:14px;min-height:48px;padding:8px 20px;font-size:20px;background:var(--hot);color:#fff;cursor:pointer;box-shadow:0 5px 0 #9c1a4c}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #9c1a4c}
+button.b{background:var(--teal);box-shadow:0 5px 0 #06494d}button.c{background:#fff;color:var(--ink);box-shadow:0 5px 0 #cdbbe0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.panel{position:fixed;left:max(16px,5vw);bottom:max(24px,7vh);width:min(410px,calc(100% - 32px));background:rgba(255,255,255,.94);border-radius:24px;padding:20px 22px 24px;max-height:calc(100% - 48px);overflow:auto;touch-action:pan-y}
+h1{margin:0}h2{font-size:38px;line-height:1;margin:0;color:var(--hot)}
+.panel p{margin:8px 0}.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.row button{flex:1 1 130px}
+input{width:100%;height:48px;border:2px solid var(--ink);border-radius:12px;padding:0 12px;font:inherit;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
+label{display:block;margin:12px 0 4px;font-weight:800}
+#pads{position:fixed;inset:auto 0 0;height:60%;min-height:270px;display:none}
+#pads span{position:absolute;bottom:62px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.28);border:3px solid rgba(255,255,255,.75);display:grid;place-items:center;color:#fff}
+#pads svg{width:38px;height:38px}#pl{left:16px}#pr{left:114px}#pb,#pg{right:16px;font:20px "Lilita One",sans-serif}#pads #pb{bottom:160px;background:rgba(232,52,122,.75)}#pads #px{right:116px;bottom:160px;font:20px "Lilita One",sans-serif;opacity:.55}#pads #px.on{opacity:1;background:#d98a00}#pads #px.hit{opacity:1;background:#21c07a;transform:scale(1.15)}#pads #pb.go{animation:pop .5s ease-in-out infinite alternate;box-shadow:0 0 0 6px rgba(255,210,63,.7)}.touch #kite{display:none}.touch #chai{left:14px;right:auto;bottom:10px;height:44px;padding:0 12px}.touch #chai kbd{display:none}.touch #chai em{font-size:17px}#pads #pg{background:rgba(11,127,134,.85);font-size:26px}
+.touch #pads.on{display:block}.touch .keys{display:none!important}body:not(.touch) .tap{display:none!important}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#chai,#kite,#pb,#flash{animation:none!important}}@media(max-width:600px){#gap{top:70px;font-size:16px}#rank{top:132px!important}#rank{top:100px;font-size:40px}.panel{bottom:16px;left:16px;padding:16px 18px 20px}}
+@media(max-width:360px){#pads #px{right:104px}}
+</style>
+</head>
+<body>
+<div id="vig"></div><div id="flash"></div><div id="aim" hidden><i id="close"></i><b></b><span class="keys">E</span><span class="tap">Cut</span></div><div id="hud" hidden><div id="bar"><i id="gd"></i><i id="d0" style="background:#1f9e8f"></i><i id="d1" style="background:#a98af0"></i><i id="d2" style="background:#5aa5ee"></i><i id="me"></i></div><div id="rank" class="num">4th<small>of 4</small></div><div id="time" class="num">0.00</div><div id="gap"></div><div id="chai"></div><div id="kite"><kbd>E</kbd><em id="kt">Cut</em></div><div id="speed" class="num"></div><div id="big" class="num" role="status"></div></div>
+<div id="pads"><span id="pl"><svg viewBox="0 0 24 24"><path d="M16 3L6 12l10 9z" fill="currentColor"/></svg></span><span id="pr"><svg viewBox="0 0 24 24"><path d="M8 3l10 9-10 9z" fill="currentColor"/></svg></span><span id="pb">Boost</span><span id="pg">Go</span><span id="px">Cut</span></div>
+<button id="quit" class="c" hidden>Menu</button><div id="snd"><button id="tune" class="c ic" aria-label="Music"><svg viewBox="0 0 24 24"><path d="M9 17.5V5l11-2v12.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="6.4" cy="17.8" rx="3.2" ry="2.6" fill="currentColor"/><ellipse cx="17.4" cy="15.8" rx="3.2" ry="2.6" fill="currentColor"/><path class="x" d="M3 3l18 18"/></svg></button><button id="mute" class="c ic" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.6 5.5a9 9 0 010 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="x" d="M3 3l18 18"/></svg></button></div>
+<section id="menu"><a id="site" href="/">FyreLinkz</a>
+<h1><svg id="logo" viewBox="0 0 660 372" role="img" aria-label="Tuk Tuk Sky"><defs>
+<linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" stop-color="#ffe46b"/><stop offset=".85" stop-color="#ff9a1f"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" stop-color="#ff7fae"/><stop offset=".9" stop-color="#d81f66"/></linearGradient>
+<g id="w1"><text x="24" y="158" font-size="152" textLength="570" lengthAdjust="spacingAndGlyphs">TUK TUK</text></g><g id="w2"><text x="96" y="330" font-size="196" textLength="350" lengthAdjust="spacingAndGlyphs">SKY</text></g></defs>
+<g transform="rotate(-5 330 190) skewX(-5) translate(20 6)" font-family="'Lilita One',sans-serif" stroke-linejoin="round">
+<g fill="#2a1140" stroke="#2a1140" stroke-width="34"><use href="#w2" y="9"/><use href="#w1" y="9"/></g><g fill="#fff" stroke="#fff" stroke-width="16"><use href="#w2"/><use href="#w1"/></g><use href="#w2" fill="url(#g2)"/><use href="#w1" fill="url(#g1)"/></g>
+<path d="M452 330C500 350 540 330 520 300S470 300 500 326 590 300 566 236" fill="none" stroke="#2a1140" stroke-width="9" stroke-linecap="round"/><path d="M452 330C500 350 540 330 520 300S470 300 500 326 590 300 566 236" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<g id="lk"><g stroke="#2a1140" stroke-width="9" stroke-linejoin="round"><path d="M570 128l62 56-66 72-62-60z" fill="#19b6a8"/><path d="M570 128l-4 128-62-60z" fill="#ffd23f"/><path d="M566 256l-24 26 10 8 26-10z" fill="#ff7a2f"/></g></g></svg></h1>
+<p id="intro">The rooftop kite race</p>
+<div id="btns"><button id="daily">Race today's track</button><button id="rand" class="b">Random track</button><div class="two"><button id="how" class="c">How to play</button><button id="mate" class="c">Race a friend</button></div></div></section>
+<section id="help" class="panel card" hidden><h2>How to play</h2>
+<dl class="keys"><dt>Go and brake</dt><dd>Up and down arrows, or W and S</dd><dt>Steer</dt><dd>Left and right arrows, or A and D</dd><dt>Boost</dt><dd>Space. You start with one ready; three chais refill it</dd><dt>Cut a kite</dt><dd>Press E near a rival, then E again as the ring closes</dd><dt>Under attack</dt><dd>Press E as the ring closes to counter, or steer away</dd><dt>Spools</dt><dd>Make your next duel easier</dd><dt>Mouse only</dt><dd>Hold on the road, slide to steer</dd></dl>
+<dl class="tap"><dt>Go</dt><dd>Hold the Go button</dd><dt>Steer</dt><dd>Hold the arrow buttons</dd><dt>Boost</dt><dd>Tap Boost. You start with one ready; three chais refill it</dd><dt>Cut a kite</dt><dd>Tap Cut near a rival, then again as the ring closes</dd><dt>Under attack</dt><dd>Tap Cut as the ring closes to counter, or steer away</dd><dt>Spools</dt><dd>Make your next duel easier</dd></dl><button class="close b">Got it</button></section>
+<section id="friend" class="panel card" hidden><h2>Race a friend</h2><p>Paste the code they sent you to race against their ghost. To send yours, finish a race and choose Challenge a friend.</p><label for="code">Challenge code</label><input id="code" autocomplete="off" placeholder="Paste the code"><p id="cmsg" role="status"></p><div class="row"><button id="load">Race</button><button class="close c">Close</button></div></section>
+<section id="end" class="panel" hidden><h2 id="et"></h2><p id="em"></p>
+<label for="who">Your name on the ghost</label><input id="who" maxlength="12" autocomplete="off" placeholder="Player">
+<div class="row"><button id="again">Race again</button><button id="share" class="b">Challenge a friend</button><button id="home" class="c">Menu</button></div><p id="smsg" role="status"></p><input id="out" readonly hidden aria-label="Challenge code"></section>
+<p id="fail" class="panel" hidden>The 3D view could not start. Check your connection, or try another browser with WebGL turned on.</p>
+<script>addEventListener('error',()=>{if(!window.ready)document.getElementById('fail').hidden=false},true);setTimeout(()=>{if(!window.ready)document.getElementById('fail').hidden=false},15000)</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

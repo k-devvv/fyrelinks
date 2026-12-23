@@ -4,12 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/optimize-export-images.cjs && node scripts/emit-static-fallbacks.cjs",
+    "build": "node scripts/build-games.cjs && next build && node scripts/optimize-export-images.cjs && node scripts/emit-static-fallbacks.cjs",
     "lint": "next lint",
     "check": "node scripts/verify-link-policy.cjs && node scripts/verify-content.cjs && node scripts/verify-catalog.cjs && node scripts/verify-hardware-planner.cjs && tsc --noEmit && node scripts/verify-related-topics.cjs && node scripts/verify-video-cost.cjs && node scripts/verify-live-news.cjs && node scripts/verify-feed.cjs && node scripts/verify-search-repairs.cjs && node scripts/verify-buy-guides.cjs",
     "preview": "npx --yes wrangler pages dev out",
     "deploy": "npx --yes wrangler pages deploy out",
-    "audit:images": "node scripts/audit-image-budget.cjs"
+    "audit:images": "node scripts/audit-image-budget.cjs",
+    "build:games": "node scripts/build-games.cjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -26,6 +27,7 @@
     "@types/react-dom": "^18.3.1",
     "@types/three": "^0.186.0",
     "autoprefixer": "^10.4.20",
+    "esbuild": "^0.25.12",
     "postcss": "8.5.28",
     "tailwindcss": "^3.4.15",
     "typescript": "^5.6.3"

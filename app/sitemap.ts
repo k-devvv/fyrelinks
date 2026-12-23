@@ -5,6 +5,7 @@ import { BUY_GUIDES } from "@/lib/buy-guides";
 // Finance is outside the site's focus and is noindexed, so it is left out of the sitemap.
 const CATEGORIES = ALL_CATEGORIES.filter(c => c.slug !== "finance");
 import { SITE_URL, articlePath } from "@/lib/editorial";
+import { GAMES, gamePath } from "@/lib/games";
 
 import { newsPageCount, newsPagePath } from "@/lib/news-pagination";
 
@@ -22,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: SITE_URL,
       ...(homeLastModified ? { lastModified: new Date(homeLastModified) } : {})
     },
+    ...GAMES.map(game => ({ url: SITE_URL + gamePath(game) })),
     ...staticUrls.map(path => ({
       url: SITE_URL + "/" + path,
 
