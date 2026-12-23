@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>After Closing: free mannequin horror game | FyreLinkz</title>
+<meta name="description" content="You are the night guard in a wedding showroom, and the mannequins move only when you look away. Free 3D horror game for phone and computer. No download, no sign-up.">
+<link rel="canonical" href="https://www.fyrelinkz.com/games/after-closing/"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#050405">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FyreLinkz"><meta property="og:title" content="After Closing"><meta property="og:description" content="The mannequins move only when you look away. Free horror game, no download.">
+<meta property="og:url" content="https://www.fyrelinkz.com/games/after-closing/"><meta property="og:image" content="https://www.fyrelinkz.com/games/after-closing/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="750"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Rozha One;src:url(a/RozhaOne-400-latin.woff2);font-display:swap}
+@font-face{font-family:Rozha One;src:url(a/RozhaOne-400-devanagari.woff2);unicode-range:U+0900-097F}
+@font-face{font-family:Hind;font-weight:400;src:url(a/Hind-400-latin.woff2);font-display:swap}
+@font-face{font-family:Hind;font-weight:600;src:url(a/Hind-600-latin.woff2);font-display:swap}
+:root{color-scheme:dark;--ink:#f2e6d2;--dim:#c4b39a;--red:#b3122a;--gold:#d9a844}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#050405;color:var(--ink);font:17px/1.45 Hind,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.play{user-select:none;-webkit-user-select:none}
+.panel{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:safe center;align-items:flex-start;gap:18px;padding:max(24px,env(safe-area-inset-top)) max(24px,7vw) max(24px,env(safe-area-inset-bottom));overflow:auto}
+#title{background:linear-gradient(90deg,#050405e6,#05040599 38%,#0504050d 68%)}
+#pause,#end{background:#050405d9}
+.panel>*{flex:none;max-width:430px;margin:0}
+h1{font:400 clamp(54px,9vw,104px)/.88 Rozha One,serif;color:var(--red);max-width:none;text-shadow:0 2px 30px #000}
+h2{font:400 clamp(38px,6vw,60px)/1 Rozha One,serif;color:var(--ink)}
+p{color:var(--ink)}.how{color:var(--dim);font-size:16px}
+button{font:600 17px/1 Hind,sans-serif;color:var(--ink);background:#2a1a1ccc;border:0;border-radius:4px;min-height:46px;padding:4px 18px;cursor:pointer}
+button:hover{background:#4a2428}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.go{font-size:20px;min-height:58px;padding:4px 30px;background:var(--red)}.go:hover{background:#d11c37}.go:disabled{background:#3a2225;color:var(--dim);cursor:default}
+.q{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.q span{color:var(--dim);margin-right:6px}[aria-pressed=true]{background:var(--gold);color:#1d1206}[aria-pressed=true]:hover{background:var(--gold)}
+#loadw{width:260px;height:4px;background:#3a2225}#load,#bar{height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+label{display:flex;gap:14px;align-items:center;color:var(--dim)}input{accent-color:var(--gold);width:180px;height:44px}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 6px #000,0 0 2px #000}
+#goal{position:absolute;left:max(20px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));right:84px;max-width:360px;font-weight:600}
+#msg{position:absolute;left:20px;right:20px;top:22%;text-align:center;font-size:21px;opacity:0;transition:opacity .5s}#msg.on{opacity:1}
+#dot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2px;border-radius:50%;background:#f2e6d288}#dot.hot{background:var(--gold);transform:scale(2)}
+#prompt{position:absolute;left:20px;right:20px;top:58%;text-align:center;font-weight:600;font-size:19px}
+#barw{position:absolute;left:50%;top:64%;width:180px;height:6px;margin-left:-90px;background:#0009}
+#hud button{pointer-events:auto;position:absolute;touch-action:none;text-shadow:none}
+#pz{right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:48px;height:48px;padding:0;display:grid;place-items:center}#pz::before{content:"";width:12px;height:16px;border:solid var(--ink);border-width:0 4px}
+#use{right:max(26px,env(safe-area-inset-right));bottom:max(74px,env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;background:var(--red);padding:0}
+#stick{position:fixed;width:108px;height:108px;margin:-54px;border-radius:50%;background:#f2e6d21a;opacity:0}#stick.on{opacity:1}#knob{position:absolute;left:31px;top:31px;width:46px;height:46px;border-radius:50%;background:#f2e6d266}
+#site{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(20px,4vw);display:flex;align-items:center;min-height:46px;color:var(--ink);font-weight:600;text-underline-offset:4px}#site:focus-visible{outline:3px solid var(--gold)}
+.t{display:none}@media(pointer:coarse){.t{display:block}.k{display:none}}
+@media(max-width:640px){h1{color:var(--ink)}#title{justify-content:safe flex-end;background:linear-gradient(0deg,#050405f2 34%,#0504058c 62%,#0504051a)}.panel{gap:14px}}
+@media(max-height:460px){.panel{gap:9px;padding-block:14px}h1{font-size:42px}h1 br{display:none}.panel>p{font-size:15px;max-width:520px}.go{min-height:46px}}
+</style></head><body>
+<canvas id="c" aria-label="Game view"></canvas>
+<div id="hud" hidden><div id="goal" role="status"></div><div id="msg" role="status"></div><div id="dot"></div><div id="prompt" hidden></div><div id="barw" hidden><div id="bar"></div></div><div id="stick"><div id="knob"></div></div><button id="use" hidden>Take</button><button id="pz" aria-label="Pause"></button></div>
+<main id="title" class="panel"><a id="site" href="/">More games</a><h1>After <br>Closing</h1><p>You are the night guard in a wedding showroom. The mannequins move only when you look away.</p>
+<p class="how k">W A S D to walk, mouse to look, Shift to run, E to use. Listen for scraping behind you.</p><p class="how t">Left thumb to walk, right thumb to look. Push the stick all the way to run. Listen for scraping behind you.</p>
+<button id="go" class="go" disabled>Opening the showroom</button><div id="loadw"><div id="load"></div></div>
+<div class="q"><span>Graphics</span><button data-q="low">Low</button><button data-q="medium">Medium</button><button data-q="high">High</button></div><p class="how">Headphones make it much scarier. Contains a jump scare, loud sounds and flickering light.</p></main>
+<section id="pause" class="panel" hidden><h2>Paused</h2><button id="back" class="go">Back to the showroom</button><div class="q"><span>Graphics</span><button data-q="low">Low</button><button data-q="medium">Medium</button><button data-q="high">High</button></div><label>Look speed <input id="sens" type="range" min="0.4" max="2.2" step="0.1"></label><button id="quit">Leave</button></section>
+<section id="end" class="panel" hidden><h2 id="endH"></h2><p id="endP"></p><button id="again" class="go">Try again</button></section>
+<script type="module" src="game.js"></script></body></html>
