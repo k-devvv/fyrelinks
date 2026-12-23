@@ -1,4 +1,3 @@
-import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { TUK_TUK_LOGO } from "@/components/tuk-tuk-logo";
 import { GAMES, gamePath } from "@/lib/games";
@@ -55,6 +54,5 @@ export default function Home() {
       {more.map(game => <a key={game.slug} href={gamePath(game)}><img src={`/games/${game.slug}/cover.jpg`} width={1200} height={750} alt="" loading="lazy" /><strong>{game.name}</strong><span>{game.line}</span></a>)}
     </div></section>}
 
-    <p className="wrap play-guides">Looking for our guides? They are still here: <Link href="/buy">buying guides</Link>, <Link href="/hardware">AI hardware</Link>, <Link href="/workflow">ComfyUI</Link> and <Link href="/news">news</Link>.</p>
   </div>;
 }
