@@ -13,10 +13,7 @@ import Analytics from "@/components/Analytics";
 import ScrollReveal from "@/components/ScrollReveal";
 import PointerAccent from "@/components/PointerAccent";
 import JsonLd from "@/components/JsonLd";
-import { LISTED as POSTS } from "@/lib/posts";
-import { GAMES, gamePath } from "@/lib/games";
-import { BUY_GUIDES } from "@/lib/buy-guides";
-import { SITE_URL, articlePath } from "@/lib/editorial";
+import { SITE_URL } from "@/lib/editorial";
 export const viewport: Viewport = {
   themeColor: "#2a1140",
   width: "device-width",
@@ -95,15 +92,5 @@ export default function RootLayout({
         publisher: {
           "@id": SITE_URL + "/#organization"
         }
-      }]} /><Navbar records={[...GAMES.map(g => ({ title: g.name, href: gamePath(g), topic: "Game", description: g.description })), {title:"India Buying Hub (12 Matchers)",href:"/buy",topic:"Buying Hub",description:"AC inverter RO purifier geyser TV laptop chair router India"}, ...BUY_GUIDES.map(g => ({
-        title: g.title,
-        href: `/buy/${g.slug}`,
-        topic: g.group,
-        description: g.summary
-      })), {title:"AI video model directory",href:"/ai-video-models",topic:"Models",description:"Kling Seedance Sora Veo Hailuo Ray Pika model pricing"}, ...POSTS.map(p => ({
-        title: p.title,
-        href: articlePath(p),
-        topic: p.topic,
-        description: p.metaDescription
-      }))]} /><main id="main-content" tabIndex={-1}>{children}<div className="wrap"><AdSlot placement="home" /></div></main><Footer /><Analytics /><ScrollReveal /></body></html>;
+      }]} /><Navbar /><main id="main-content" tabIndex={-1}>{children}<div className="wrap"><AdSlot placement="home" /></div></main><Footer /><Analytics /><ScrollReveal /></body></html>;
 }
