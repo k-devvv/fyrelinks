@@ -5,6 +5,7 @@ import "./studio.css";
 import "./growth.css";
 import "./theme.css";
 import "./polish.css";
+import "./play.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AdSlot from "@/components/AdSlot";
@@ -13,20 +14,21 @@ import ScrollReveal from "@/components/ScrollReveal";
 import PointerAccent from "@/components/PointerAccent";
 import JsonLd from "@/components/JsonLd";
 import { LISTED as POSTS } from "@/lib/posts";
+import { GAMES, gamePath } from "@/lib/games";
 import { BUY_GUIDES } from "@/lib/buy-guides";
 import { SITE_URL, articlePath } from "@/lib/editorial";
 export const viewport: Viewport = {
-  themeColor: "#f6f5f1",
+  themeColor: "#2a1140",
   width: "device-width",
   initialScale: 1
 };
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "FyreLinkz — India Buying Matchers, Hardware Tools & Practical Guides",
+    default: "FyreLinkz: free browser games",
     template: "%s | FyreLinkz"
   },
-  description: "Interactive buying calculators and spec matchers for India—home appliances, WFH setups, laptops, and practical AI hardware guides.",
+  description: "Free games that open straight in your browser, on phone or computer. No download and no sign-up.",
   other: {
     "6a97888e-site-verification": "14aa077fca096a80e9aa0512a4ef46c2",
     "google-adsense-account": "ca-pub-4320075533804392"
@@ -38,17 +40,17 @@ export const metadata: Metadata = {
     }
   },
   openGraph: {
-    title: "FyreLinkz — India Buying Matchers, Hardware Tools & Practical Guides",
-    description: "Interactive buying calculators and spec matchers for India—home appliances, WFH setups, laptops, and practical AI hardware guides.",
+    title: "FyreLinkz: free browser games",
+    description: "Free games that open straight in your browser, on phone or computer. No download and no sign-up.",
     type: "website",
     locale: "en_US",
     siteName: "FyreLinkz",
     url: SITE_URL,
     images: [{
-      url: "/art/cover.png",
+      url: "/games/tuk-tuk-sky/cover.jpg",
       width: 1200,
       height: 750,
-      alt: "FyreLinkz cover artwork with the words “Less noise. More making.” and an orange play symbol."
+      alt: "A yellow tuk-tuk racing above a festival city full of kites"
     }]
   },
   icons: {
@@ -57,7 +59,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    images: [{ url: "/art/cover.png", alt: "FyreLinkz cover artwork with the words “Less noise. More making.” and an orange play symbol." }]
+    images: [{ url: "/games/tuk-tuk-sky/cover.jpg", alt: "A yellow tuk-tuk racing above a festival city full of kites" }]
   },
   robots: {
     index: true,
@@ -93,7 +95,7 @@ export default function RootLayout({
         publisher: {
           "@id": SITE_URL + "/#organization"
         }
-      }]} /><Navbar records={[{title:"India Buying Hub (12 Matchers)",href:"/buy",topic:"Buying Hub",description:"AC inverter RO purifier geyser TV laptop chair router India"}, ...BUY_GUIDES.map(g => ({
+      }]} /><Navbar records={[...GAMES.map(g => ({ title: g.name, href: gamePath(g), topic: "Game", description: g.description })), {title:"India Buying Hub (12 Matchers)",href:"/buy",topic:"Buying Hub",description:"AC inverter RO purifier geyser TV laptop chair router India"}, ...BUY_GUIDES.map(g => ({
         title: g.title,
         href: `/buy/${g.slug}`,
         topic: g.group,

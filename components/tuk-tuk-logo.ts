@@ -1,0 +1,8 @@
+// Same artwork as the title screen in games/tuk-tuk-sky/index.html.
+export const TUK_TUK_LOGO = `<svg viewBox="0 0 660 372" aria-hidden="true"><defs>
+<linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" stop-color="#ffe46b"/><stop offset=".85" stop-color="#ff9a1f"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" stop-color="#ff7fae"/><stop offset=".9" stop-color="#d81f66"/></linearGradient>
+<g id="w1"><text x="24" y="158" font-size="152" textLength="570" lengthAdjust="spacingAndGlyphs">TUK TUK</text></g><g id="w2"><text x="96" y="330" font-size="196" textLength="350" lengthAdjust="spacingAndGlyphs">SKY</text></g></defs>
+<g transform="rotate(-5 330 190) skewX(-5) translate(20 6)" font-family="'Lilita One',sans-serif" stroke-linejoin="round">
+<g fill="#2a1140" stroke="#2a1140" stroke-width="34"><use href="#w2" y="9"/><use href="#w1" y="9"/></g><g fill="#fff" stroke="#fff" stroke-width="16"><use href="#w2"/><use href="#w1"/></g><use href="#w2" fill="url(#g2)"/><use href="#w1" fill="url(#g1)"/></g>
+<path d="M452 330C500 350 540 330 520 300S470 300 500 326 590 300 566 236" fill="none" stroke="#2a1140" stroke-width="9" stroke-linecap="round"/><path d="M452 330C500 350 540 330 520 300S470 300 500 326 590 300 566 236" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<g class="logo-kite"><g stroke="#2a1140" stroke-width="9" stroke-linejoin="round"><path d="M570 128l62 56-66 72-62-60z" fill="#19b6a8"/><path d="M570 128l-4 128-62-60z" fill="#ffd23f"/><path d="M566 256l-24 26 10 8 26-10z" fill="#ff7a2f"/></g></g></svg>`;
