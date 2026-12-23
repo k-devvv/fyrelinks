@@ -13,7 +13,10 @@
     "build:games": "node scripts/build-games.cjs"
   },
   "dependencies": {
+    "@pixiv/three-vrm": "^3.7.0",
+    "@sparkjsdev/spark": "^2.4.0",
     "clsx": "^2.1.1",
+    "fflate": "^0.8.4",
     "lucide-react": "^0.460.0",
     "next": "15.5.28",
     "react": "^18.3.1",

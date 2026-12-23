@@ -79,6 +79,15 @@ const out = path.join(__dirname, '..', 'out');
     'upgrade-insecure-requests'
   ].join('; ');
 
+  // Before the Rain draws scanned people with Spark, which compiles WebAssembly and
+  // starts its sorting worker from a blob. Only that page gets those two exceptions.
+  const gamePolicy = policy.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'") + "; worker-src 'self' blob:";
+  const gameHeaders = `
+/games/before-the-rain/*
+  ! Content-Security-Policy
+  Content-Security-Policy: ${gamePolicy}
+`;
+
   const headersFile = path.join(out, '_headers');
   const headers = fs.readFileSync(headersFile, 'utf8');
   const marker = '  Permissions-Policy: camera=(), microphone=(), geolocation=()';
@@ -89,7 +98,7 @@ const out = path.join(__dirname, '..', 'out');
     return;
   }
   fs.writeFileSync(headersFile, headers.replace(marker, `${marker}
-  Content-Security-Policy: ${policy}`));
+  Content-Security-Policy: ${policy}`) + gameHeaders);
   console.log(`Wrote CSP (frame-src ${adOrigin || "'none'"}).`);
 
   const staticGo = process.env.NETLIFY || process.env.FYRE_STATIC_GO_REDIRECTS === '1';

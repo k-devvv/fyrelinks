@@ -14,5 +14,11 @@ export const GAMES: Game[] = [{
   line: "Night shift in a wedding showroom. The mannequins move when you look away. Contains a jump scare.",
   description: "A free 3D horror game. You are the night guard in a wedding showroom. Find the keys, switch on the power and get out while the mannequins creep closer.",
   genre: "Horror"
+}, {
+  slug: "before-the-rain",
+  name: "Before the Rain",
+  line: "Six people stranded, three free seats, and a tsunami on the way. Drive the island and get them out.",
+  description: "A free open-world 3D rescue game. Drive a jeep around a storm-hit island, pick up six stranded people and reach high ground when the tsunami siren sounds.",
+  genre: "Open world"
 }];
 export const gamePath = (game: Game) => `/games/${game.slug}/`;
