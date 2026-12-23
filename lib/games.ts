@@ -8,5 +8,11 @@ export const GAMES: Game[] = [{
   line: "Race a tuk-tuk above the rooftops and cut your rivals’ kites.",
   description: "A free 3D tuk-tuk racing game. Drive above a festival city, jump the gaps, collect chai for boosts and cut your rivals’ kites. A new track every day.",
   genre: "Racing"
+}, {
+  slug: "after-closing",
+  name: "After Closing",
+  line: "Night shift in a wedding showroom. The mannequins move when you look away. Contains a jump scare.",
+  description: "A free 3D horror game. You are the night guard in a wedding showroom. Find the keys, switch on the power and get out while the mannequins creep closer.",
+  genre: "Horror"
 }];
 export const gamePath = (game: Game) => `/games/${game.slug}/`;
