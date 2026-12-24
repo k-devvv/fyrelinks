@@ -11,8 +11,8 @@ export const GAMES: Game[] = [{
 }, {
   slug: "last-light",
   name: "Last Light",
-  line: "Race a hand-painted rickshaw down a coast road at sunset and beat Bunty to the jetty.",
-  description: "A free 3D rickshaw race with realistic graphics. Drive a winding coast road at golden hour, tip onto two wheels in the bends and beat your rival to the jetty.",
+  line: "Race a hand-painted rickshaw along a sunset coast, up a monsoon ghat and across the desert.",
+  description: "A free 3D rickshaw race with realistic graphics. Three maps: a sunset coast, a monsoon ghat and a desert morning. Tip onto two wheels in the bends and beat your rival to the finish.",
   genre: "Racing"
 }, {
   slug: "after-closing",
