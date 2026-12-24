@@ -1,0 +1,23 @@
+Toofan: credits
+
+Vehicles, animals, buildings and props: Mint free 3D models (mint.gg), CC0
+Sky photo (recoloured), ground textures and roadside tree: Poly Haven (polyhaven.com), CC0
+Engine: "Ford Bronco (1979) - engine and exhaust sound" by LUNI Classic Cars, CC BY 3.0, via Wikimedia Commons, https://creativecommons.org/licenses/by/3.0/ . Cut, filtered and looped.
+Rickshaw engine: "USSR bicycle 2T engine D-4", Wikimedia Commons, public domain
+Horn: 15HPanska_Ruttner_Jan, CC0
+Siren: "Motorsirene - Feuerwehralarm" by Nallchen, public domain, via Wikimedia Commons
+Other sounds: CC0 recordings from github.com/Robj1925/free-sfx-library
+Rickshaw: made for this game
+Graphics library: three.js (MIT)
+
+Detailed vehicles, tar and gravel (high graphics)
+- 4x4 body: "Red Expedition (UAZ Hunter)" by tafooR, https://sketchfab.com/3d-models/01de3d58f22c4f34b056c03cadb4e7d0, CC BY 4.0. Repainted; ground removed; spare wheel, roof rack, luggage, lamps and lettering added.
+- Pickup: "Pickup" by glebchik20, https://sketchfab.com/3d-models/8164d1322d7e4e9d857d71c79a90db17, CC BY 4.0. Repainted; straw bales and lettering added.
+- "Asphalt 02" and "Gravel Floor" from Poly Haven, CC0.
+- Sky clouds: "Overcast Soil (Pure Sky)" from Poly Haven, CC0.
+- State bus: "Laz 695" by whisper.alt, https://sketchfab.com/3d-models/ddfd0b9846c24a058874521e9d170bcb, CC BY 4.0. Number plates and markings changed.
+- Lorry: "1938 Vairogs V8 flatbed truck" by robinmikart, https://sketchfab.com/3d-models/1986239266ee44c788fd6effe4055704, CC BY 4.0. Repainted; load and board added.
+- Sedan: "Lada Riva 1986" by pinokio21, https://sketchfab.com/3d-models/300e85f5786f48b3abd5f8ab3851c3a1, CC BY 4.0. Repainted.
+- Police car: "1970 Truck" by Raffey, https://sketchfab.com/3d-models/e0953a2cfb7349dab78fa363fe6545e8, CC BY 4.0. Repainted; light bar and lettering added.
+- Mud pickup: "Nissan 4x4" by Gabee, https://sketchfab.com/3d-models/9d39d85373e14f54a02b95f0e2852546, CC BY 4.0. Repainted; raised on bigger wheels.
+- Ambulance: "Ambulance - WW2" by Andywoodhead, https://sketchfab.com/3d-models/52d3294520044546b0832a0a04f5877c, CC BY 4.0. Scenery removed; repainted; markings changed.
