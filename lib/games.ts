@@ -9,6 +9,12 @@ export const GAMES: Game[] = [{
   description: "A free 3D tuk-tuk racing game. Drive above a festival city, jump the gaps, collect chai for boosts and cut your rivals’ kites. A new track every day.",
   genre: "Racing"
 }, {
+  slug: "last-light",
+  name: "Last Light",
+  line: "Race a hand-painted rickshaw down a coast road at sunset and beat Bunty to the jetty.",
+  description: "A free 3D rickshaw race with realistic graphics. Drive a winding coast road at golden hour, tip onto two wheels in the bends and beat your rival to the jetty.",
+  genre: "Racing"
+}, {
   slug: "after-closing",
   name: "After Closing",
   line: "Night shift in a wedding showroom. The mannequins move when you look away. Contains a jump scare.",
