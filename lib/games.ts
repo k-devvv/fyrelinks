@@ -9,6 +9,12 @@ export const GAMES: Game[] = [{
   description: "A free 3D tuk-tuk racing game. Drive above a festival city, jump the gaps, collect chai for boosts and cut your rivals’ kites. A new track every day.",
   genre: "Racing"
 }, {
+  slug: "toofan",
+  name: "Toofan",
+  line: "A tornado is crossing the farm. Pick from twelve vehicles and get closer to it than anyone else.",
+  description: "A free 3D tornado chase game. Drive one of twelve vehicles through a thunderstorm on Indian farmland, dodge lightning, shelter when it turns on you and score by staying close to the storm.",
+  genre: "Driving"
+}, {
   slug: "last-light",
   name: "Last Light",
   line: "Race a hand-painted rickshaw along a sunset coast, up a monsoon ghat and across the desert.",
