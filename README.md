@@ -92,6 +92,14 @@ not a practical constraint:
   to `/rss`, which a static file cannot do. The logic lives in `lib/feed.ts` so the feed
   verifier tests the same code that serves it.
 
+### Toofan scoreboard
+
+`scoreboard/` is a separate Worker with its own D1 database. It answers at
+`www.fyrelinkz.com/api/toofan` through a Worker route and is not part of the site deploy:
+run `wrangler d1 execute toofan-scores --remote --file schema.sql` once, then
+`wrangler deploy`, from that folder. If it is down or over the free daily limit, the game
+keeps the player's own best rounds.
+
 ### Static fallbacks, so either host works
 
 `scripts/emit-static-fallbacks.cjs` runs after the build and writes static

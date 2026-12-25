@@ -1,0 +1,8 @@
+// Every game file comes through here: all fetched together at the start, models compressed, with real progress
+import { FILES } from './files.js';
+const C = new Map(); let got = 0, total = 0, stage = 0; export const dl = { on: false };
+const bar = () => { const d = total ? Math.min(1, got / total) : 1; window.__load?.(.72 * d + .28 * stage * d); if (!dl.on) return; const e = document.getElementById('lt'); if (got >= total) { dl.on = false; if (e) e.textContent = 'Building the farm'; } else if (e) e.textContent = `Downloading ${(got / 1e6).toFixed(0)} of ${(total / 1e6).toFixed(0)} MB`; };
+const pull = async (u, tries = 3) => { const z = /\.(bin|glb)$/.test(u); let n = 0; try { const r = await fetch('a/' + u + (z ? '.z' : '')); if (!r.ok) throw new Error(u + ' ' + r.status); const rd = r.body.getReader(), ch = []; for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); n += value.length; got += value.length; bar(); } let b = new Blob(ch, { type: r.headers.get('content-type') || '' }); if (z) { const h = new Uint8Array(await b.slice(0, 2).arrayBuffer()); if (h[0] === 31 && h[1] === 139) b = await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).blob(); } return b; } catch (e) { got -= n; if (tries <= 1) throw e; await new Promise(r => setTimeout(r, 900)); return pull(u, tries - 1); } };
+export const get = u => { let p = C.get(u); if (!p) C.set(u, p = pull(u)); return p; };
+export const preload = lvl => { const L = FILES[lvl] || []; if (!L.length) return; total = L.reduce((a, f) => a + f[1], 0); dl.on = true; bar(); for (const [u] of L) get(u).catch(() => { }); };
+export const step = f => { stage = f; bar(); }, clear = () => C.clear();
