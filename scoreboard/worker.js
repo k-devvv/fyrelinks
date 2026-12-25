@@ -1,4 +1,5 @@
 // Shared leaderboard for Toofan: a small Cloudflare Worker with a D1 database.
+// It answers at www.fyrelinkz.com/api/toofan (a route, see wrangler.toml).
 // GET /  lists the best rounds. POST /start hands out a signed round ticket.
 // POST /score takes the ticket back with the result. No IP address is stored.
 const DAY = 864e5, INDIA = 198e5, LATE = 9e6, CAP = 150000, KEEP = 50, SHOW = 10;
@@ -35,10 +36,11 @@ const board = l => ({ today: tidy(l.today).slice(0, SHOW), all: tidy(l.all).slic
 
 export default {
   async fetch(req, env) {
-    const now = Date.now(), at = new URL(req.url).pathname;
+    const now = Date.now(), at = new URL(req.url).pathname.replace(/^\/api\/toofan(?=\/|$)/, "") || "/";
     try {
       if (req.method === "GET" && at === "/") return say(board(await lists(env.DB, now)));
       if (req.method !== "POST" || (at !== "/start" && at !== "/score")) return say({ e: "none" }, 404);
+      if (req.headers.get("Origin") !== (env.SITE || "https://www.fyrelinkz.com")) return say({ e: "origin" }, 403);
       if (at === "/start") {
         const body = `${crypto.randomUUID()}.${now}`;
         return say({ t: `${body}.${hex(await crypto.subtle.sign("HMAC", await key(env.DB), enc.encode(body)))}` });

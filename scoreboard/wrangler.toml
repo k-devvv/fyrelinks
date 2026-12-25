@@ -1,9 +1,11 @@
 name = "toofan-scores"
 main = "worker.js"
 compatibility_date = "2026-12-01"
-workers_dev = true
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "www.fyrelinkz.com/api/toofan*", zone_name = "fyrelinkz.com" }]
 
 [[d1_databases]]
 binding = "DB"
 database_name = "toofan-scores"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "ae0f5a52-c515-465a-963f-610a2877648a"
