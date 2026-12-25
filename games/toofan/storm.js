@@ -3,7 +3,7 @@ import * as THREE from 'three'; import { texture, atan, texture3D, uniform, scre
 export const K = Object.fromEntries(Object.entries({ brk: .45, disp: 1.0, edge: .24, dens: 1.4, tear: 1, veil: .8, rel: 1.7, cold: 1.75, warm: .62, rim: .06, warp: 3, con: .82, grey: .45, fine: .30, dust: 1 }).map(([k, v]) => [k, uniform(v)]));
 export const CAM = { pos: uniform(new THREE.Vector3()), m: uniform(new THREE.Matrix4()), ip: uniform(new THREE.Matrix4()) }; const H = 165, flare = y => y.mul(.0098).add(pow(max(y, .01).div(78), float(2.3)).mul(1.15)).add(.46), wind = y => y.mul(2.0).div(U.T.w.mul(.85).add(y.mul(.23)));
 export function stormNode(depth, Q) {
-  const N = Q.light ? 30 : Q.mid ? 40 : 76, IN = Q.light ? .23 : .10, far = getViewPosition(screenUV, float(.5), CAM.ip), rd = normalize(CAM.m.mul(vec4(normalize(far), 0)).xyz);
+  const N = Q.light ? 30 : Q.mid ? 30 : 76, IN = Q.light ? .23 : Q.mid ? .13 : .10, far = getViewPosition(screenUV, float(.5), CAM.ip), rd = normalize(CAM.m.mul(vec4(normalize(far), 0)).xyz);
   const range = (ro, d) => { const c = vec2(U.lean.x.mul(.34), U.lean.y.mul(.34)), o = ro.xz.sub(c), RB = U.T.w.mul(10.6).add(max(abs(U.lean.x), abs(U.lean.y)).mul(.7)).add(14), a = dot(d.xz, d.xz).max(1e-5), b = dot(o, d.xz), h = b.mul(b).sub(a.mul(dot(o, o).sub(RB.mul(RB)))), s = sqrt(max(h, 0)), y0 = float(-6).sub(ro.y).div(d.y.add(1e-5)), y1 = float(H).sub(ro.y).div(d.y.add(1e-5)); return vec3(max(max(b.negate().sub(s).div(a), min(y0, y1)), 0), min(b.negate().add(s).div(a), max(y0, y1)), h); };
   const march = Fn(() => {
     const ro = CAM.pos.sub(U.T.xyz).toVar(), r = range(ro, rd).toVar(), vp = getViewPosition(screenUV, depth.sample(screenUV).r, CAM.ip), sd = length(vp), t0 = r.x.toVar(), t1 = min(r.y, sd).toVar(), out = vec4(0, 0, 0, 1).toVar();
@@ -12,7 +12,7 @@ export function stormNode(depth, Q) {
       Loop(N, () => {
         If(t.greaterThan(t1), () => { Break(); });
         const p = ro.add(rd.mul(Q.light ? t : t.add(ds.mul(jit.sub(.5))))).toVar(), h = clamp(p.y.div(H), 0, 1).toVar(), wob = vec2(sin(p.y.mul(.021).add(U.time.mul(.55))), cos(p.y.mul(.017).add(U.time.mul(.43)))).mul(h.mul(float(1).sub(h)).mul(26)), q = p.xz.sub(U.lean.xy.mul(pow(h, float(1.5)))).sub(wob).toVar(), rr = length(q).toVar(), u = q.div(rr.add(.01)).toVar();
-        const R = r0.mul(flare(max(p.y, 0))).toVar(), dust = smoothstep(46, 0, p.y).toVar(), lim = R.mul(1.45).add(dust.mul(r0.mul(3.8))).toVar(); ds.assign(min(max(max(R.mul(IN), min(r0.mul(Q.light ? .42 : .16), rr.sub(R.mul(1.5)).mul(.75))), rr.sub(lim).mul(.75)), t1.sub(t).add(.05)));
+        const R = r0.mul(flare(max(p.y, 0))).toVar(), dust = smoothstep(46, 0, p.y).toVar(), lim = R.mul(1.45).add(dust.mul(r0.mul(3.8))).toVar(); ds.assign(min(max(max(R.mul(IN), min(r0.mul(Q.light ? .42 : Q.mid ? .21 : .16), rr.sub(R.mul(1.5)).mul(.75))), rr.sub(lim).mul(.75)), t1.sub(t).add(.05)));
         If(rr.lessThan(lim), () => {
           const wd = wind(p.y.max(0)).toVar(), a = U.lean.z.mul(.55).add(wd), c1 = cos(a), s1 = sin(a), e = vec2(u.x.mul(c1).sub(u.y.mul(s1)), u.x.mul(s1).add(u.y.mul(c1))).toVar(), rk = rr.mul(.0035);
           const s = texture3D(E.n3, vec3(e.x.mul(.40).add(rk), p.y.mul(.0032).sub(U.time.mul(.03)), e.y.mul(.40))).level(0), a2 = U.lean.z.mul(.8).add(wd.mul(1.12)), c2 = cos(a2), s2 = sin(a2), e2 = vec2(u.x.mul(c2).sub(u.y.mul(s2)), u.x.mul(s2).add(u.y.mul(c2))), f = texture3D(E.n3, vec3(e2.x.mul(1.15), p.y.mul(.011).sub(U.time.mul(.06)).add(rk.mul(2)), e2.y.mul(1.15))).level(0);
@@ -57,7 +57,7 @@ export function stormNode(depth, Q) {
         If(T.lessThan(.02), () => { Break(); }); t.addAssign(ds); });
       const al = float(1).sub(T), ha = float(1).sub(exp(hz.div(al.max(.001)).mul(-.00048))).mul(.32); S.addAssign(vec3(1.5, .80, .40).mul(pow(dot(rd, U.sun).mul(.5).add(.5).clamp(0, 1), float(7))).mul(al.mul(T).mul(al.mul(T))).mul(K.rim)); out.assign(vec4(mix(S, hazeColor(rd).mul(al), ha), T)); });
     return out; });
-  const lo = rtt(Q.light ? march() : marchHQ(), null, null, { type: THREE.HalfFloatType, depthBuffer: false }); lo.setResolutionScale(Q.light ? .30 : Q.mid ? .36 : .70);
+  const lo = rtt(Q.light ? march() : marchHQ(), null, null, { type: THREE.HalfFloatType, depthBuffer: false }); lo.setResolutionScale(Q.light ? .30 : Q.mid ? .30 : .70);
   // things in front of the storm must stay in front, so check the full-size depth once more
   return { lo, over: col => Fn(() => { const r = range(CAM.pos.sub(U.T.xyz), rd), sd = length(getViewPosition(screenUV, depth.sample(screenUV).r, CAM.ip)), s = (() => { let a = vec4(0); const e = vec2(Q.light ? 1 : 1.0).div(vec2(lo.size(0))); for (const [x, y, w] of [[0, 0, .25], [1, 0, .125], [-1, 0, .125], [0, 1, .125], [0, -1, .125], [1, 1, .0625], [-1, 1, .0625], [1, -1, .0625], [-1, -1, .0625]]) a = a.add(lo.sample(screenUV.add(e.mul(vec2(x, y)))).mul(w)); return a; })(), k = smoothstep(r.x, r.x.add(3), sd); return vec4(mix(col.rgb, col.rgb.mul(s.a).add(s.rgb), k), 1); })() };
 }
