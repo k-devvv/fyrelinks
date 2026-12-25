@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/go/*", "/feed.xml"],
+  "include": ["/go/*", "/feed.xml", "/api/toofan", "/api/toofan/*"],
   "exclude": []
 }

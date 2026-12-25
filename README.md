@@ -81,7 +81,7 @@ Headlines are therefore up to two hours old rather than one. The build runs in G
 Actions and deploys by direct upload, so the cadence is bounded by Actions minutes rather
 than the 500 Cloudflare Pages builds a month on the free plan.
 
-### Two Pages Functions
+### Three Pages Functions
 
 Everything else is a static file. Only these invoke a Worker, so the free request quota is
 not a practical constraint:
@@ -91,6 +91,10 @@ not a practical constraint:
 - `functions/feed.xml.js` — `/feed.xml` negotiates on the `Accept` header to send browsers
   to `/rss`, which a static file cannot do. The logic lives in `lib/feed.ts` so the feed
   verifier tests the same code that serves it.
+- `functions/api/toofan/[[path]].js` — passes Toofan scores to the scoreboard Worker in
+  `scoreboard/` (its own D1 database; address in `lib/scoreboard.ts`). Set up with
+  `wrangler d1 execute toofan-scores --remote --file schema.sql` and `wrangler deploy`
+  from that folder. If it is down the game falls back to local scores.
 
 ### Static fallbacks, so either host works
 
